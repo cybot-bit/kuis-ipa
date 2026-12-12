@@ -40,6 +40,14 @@ body { margin: 0; padding: 16px; background: #0284c7; color: #1e293b; display: f
   <button class="btn-main" onclick="mulaiSesi(semuaSoal)">Ulangi Semua Soal</button>
 </div>
 <script>
+if (window.Telegram && window.Telegram.WebApp) {
+  var tg = window.Telegram.WebApp;
+  tg.expand();
+  if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+    document.getElementById("sapaan").innerText = "Halo, " + tg.initDataUnsafe.user.first_name + "!";
+  }
+}
+
 var semuaSoal = [], soalAktif = [], soalSalah = [], idx = 0, benarCount = 0, dijawab = false;
 fetch("soal.json?v=" + Date.now()).then(r => r.json()).then(data => {
   semuaSoal = data;
