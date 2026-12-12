@@ -1,0 +1,62 @@
+[
+  {
+    "kategori": "IPA - Mamalia Laut",
+    "pertanyaan": "Paus dan lumba-lumba hidup di laut, namun alat pernapasan utama mereka adalah...",
+    "opsi": {
+      "A": "Insang",
+      "B": "Paru-paru",
+      "C": "Kulit",
+      "D": "Trakea"
+    },
+    "jawaban": "B",
+    "pembahasan": "Paus dan lumba-lumba adalah hewan mamalia yang bernapas menggunakan paru-paru."
+  },
+  {
+    "kategori": "IPA - Penggolongan Hewan",
+    "pertanyaan": "Hewan pemakan tumbuhan seperti sapi, kambing, dan kelinci disebut kelompok...",
+    "opsi": {
+      "A": "Karnivora",
+      "B": "Omnivora",
+      "C": "Herbivora",
+      "D": "Insektivora"
+    },
+    "jawaban": "C",
+    "pembahasan": "Herbivora adalah kelompok hewan pemakan tumbuhan."
+  },
+  {
+    "kategori": "IPA - Wujud Benda",
+    "pertanyaan": "Perubahan wujud benda dari padat menjadi cair seperti es batu di ruang terbuka disebut...",
+    "opsi": {
+      "A": "Membeku",
+      "B": "Menguap",
+      "C": "Menyublim",
+      "D": "Mencair"
+    },
+    "jawaban": "D",
+    "pembahasan": "Mencair terjadi ketika benda padat menyerap panas sehingga berubah menjadi cair."
+  },
+  {
+    "kategori": "IPA - Bagian Tumbuhan",
+    "pertanyaan": "Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...",
+    "opsi": {
+      "A": "Akar",
+      "B": "Batang",
+      "C": "Daun",
+      "D": "Bunga"
+    },
+    "jawaban": "A",
+    "pembahasan": "Akar tumbuh ke dalam tanah untuk menyerap air serta mineral."
+  },
+  {
+    "kategori": "IPA - Sumber Energi",
+    "pertanyaan": "Sumber energi panas dan cahaya terbesar bagi seluruh makhluk hidup di bumi adalah...",
+    "opsi": {
+      "A": "Bulan",
+      "B": "Matahari",
+      "C": "Bintang",
+      "D": "Listrik"
+    },
+    "jawaban": "B",
+    "pembahasan": "Matahari adalah sumber energi panas dan cahaya utama di bumi."
+  }
+]

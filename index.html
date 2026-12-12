@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan Soal Mandiri</title>
+<script src='https://telegram.org/js/telegram-web-app.js'></script>
+<style>
+* { box-sizing: border-box; font-family: sans-serif; }
+body { margin: 0; padding: 16px; background: #0284c7; color: #1e293b; display: flex; flex-direction: column; align-items: center; }
+.card { background: #fff; width: 100%; max-width: 600px; border-radius: 16px; padding: 20px; margin-bottom: 14px; }
+.opt-btn { display: block; width: 100%; text-align: left; padding: 12px; margin: 8px 0; border: 2px solid #cbd5e1; border-radius: 10px; background: #f8fafc; font-size: 15px; font-weight: bold; cursor: pointer; }
+.correct { background: #dcfce7 !important; border-color: #22c55e !important; }
+.wrong { background: #fee2e2 !important; border-color: #ef4444 !important; }
+.btn-main { width: 100%; padding: 14px; background: #0284c7; color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+.btn-main:disabled { background: #94a3b8; }
+</style>
+</head>
+<body>
+<div class="card"><strong>Latihan Soal Mandiri</strong><br><small id="sapaan">Halo, Pelajar!</small></div>
+<div class="card" id="screen-start">
+  <h3>Siap Belajar Hari Ini?</h3>
+  <p id="info-jumlah">Memuat bank soal...</p>
+  <button class="btn-main" id="btn-mulai" onclick="mulaiSesi(semuaSoal)" disabled>Mulai Latihan</button>
+</div>
+<div class="card" id="screen-quiz" style="display:none;">
+  <small id="ptext" style="color:#0284c7; font-weight:bold;"></small> | <small id="q-kat"></small>
+  <h3 id="q-text"></h3>
+  <div id="opts-box"></div>
+  <div id="box-bahas" style="display:none; background:#f0f9ff; padding:12px; border-radius:10px; margin-top:10px;">
+    <strong id="status-jawab"></strong><p id="teks-bahas" style="margin:6px 0 0 0;"></p>
+  </div>
+  <button class="btn-main" id="btn-next" style="display:none;" onclick="soalBerikutnya()">Lanjut</button>
+</div>
+<div class="card" id="screen-end" style="display:none; text-align:center;">
+  <h3>Latihan Selesai!</h3>
+  <h1 id="res-skor" style="color:#0284c7;">0</h1>
+  <p id="res-benar"></p>
+  <button class="btn-main" id="btn-ulang-salah" style="background:#f59e0b; display:none;" onclick="mulaiSesi(soalSalah)">Ulangi Soal yang Salah</button>
+  <button class="btn-main" onclick="mulaiSesi(semuaSoal)">Ulangi Semua Soal</button>
+</div>
+<script>
+var semuaSoal = [], soalAktif = [], soalSalah = [], idx = 0, benarCount = 0, dijawab = false;
+fetch("soal.json?v=" + Date.now()).then(r => r.json()).then(data => {
+  semuaSoal = data;
+  document.getElementById("info-jumlah").innerText = "Tersedia: " + semuaSoal.length + " soal latihan";
+  document.getElementById("btn-mulai").disabled = false;
+});
+function show(id) {
+  ["screen-start", "screen-quiz", "screen-end"].forEach(s => document.getElementById(s).style.display = (s === id) ? "block" : "none");
+}
+function mulaiSesi(list) {
+  soalAktif = list.slice(); soalSalah = []; idx = 0; benarCount = 0;
+  show("screen-quiz"); tampilkanSoal();
+}
+function tampilkanSoal() {
+  dijawab = false; var s = soalAktif[idx];
+  document.getElementById("ptext").innerText = "Soal " + (idx + 1) + "/" + soalAktif.length;
+  document.getElementById("q-kat").innerText = s.kategori;
+  document.getElementById("q-text").innerText = s.pertanyaan;
+  document.getElementById("box-bahas").style.display = "none";
+  document.getElementById("btn-next").style.display = "none";
+  var box = document.getElementById("opts-box"); box.innerHTML = "";
+  Object.keys(s.opsi).forEach(h => {
+    var b = document.createElement("button"); b.className = "opt-btn"; b.id = "opt-" + h;
+    b.innerText = h + ". " + s.opsi[h];
+    b.onclick = () => pilih(h); box.appendChild(b);
+  });
+}
+function pilih(h) {
+  if (dijawab) return; dijawab = true; var s = soalAktif[idx];
+  document.querySelectorAll(".opt-btn").forEach(b => b.disabled = true);
+  document.getElementById("opt-" + s.jawaban).classList.add("correct");
+  if (h === s.jawaban) {
+    benarCount++; document.getElementById("status-jawab").innerText = "Benar!";
+  } else {
+    document.getElementById("opt-" + h).classList.add("wrong"); soalSalah.push(s);
+    document.getElementById("status-jawab").innerText = "Salah! Jawaban: " + s.jawaban;
+  }
+  document.getElementById("teks-bahas").innerText = s.pembahasan;
+  document.getElementById("box-bahas").style.display = "block";
+  document.getElementById("btn-next").style.display = "block";
+}
+function soalBerikutnya() { idx++; if (idx < soalAktif.length) tampilkanSoal(); else tampilkanHasil(); }
+function tampilkanHasil() {
+  show("screen-end");
+  document.getElementById("res-skor").innerText = Math.round((benarCount / soalAktif.length) * 100);
+  document.getElementById("res-benar").innerText = "Benar: " + benarCount + " dari " + soalAktif.length;
+  document.getElementById("btn-ulang-salah").style.display = soalSalah.length > 0 ? "block" : "none";
+}
+</script></body></html>
