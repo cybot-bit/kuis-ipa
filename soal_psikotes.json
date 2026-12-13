@@ -1,0 +1,38 @@
+[
+  {
+    "kategori": "Deret Angka",
+    "pertanyaan": "Tentukan angka berikutnya dari deret: 2, 5, 10, 17, 26, ...",
+    "opsi": {
+      "A": "35",
+      "B": "36",
+      "C": "37",
+      "D": "38"
+    },
+    "jawaban": "C",
+    "pembahasan": "Pola penambahan bilangan ganjil berurutan: +3, +5, +7, +9, lalu +11. Jadi 26 + 11 = 37."
+  },
+  {
+    "kategori": "Silogisme (Penarikan Kesimpulan)",
+    "pertanyaan": "Semua karyawan teladan datang tepat waktu. Sebagian staf pemasaran adalah karyawan teladan. Kesimpulannya adalah...",
+    "opsi": {
+      "A": "Semua staf pemasaran datang tepat waktu",
+      "B": "Sebagian staf pemasaran datang tepat waktu",
+      "C": "Tidak ada staf pemasaran yang datang tepat waktu",
+      "D": "Semua yang datang tepat waktu adalah staf pemasaran"
+    },
+    "jawaban": "B",
+    "pembahasan": "Karena hanya 'sebagian' staf pemasaran yang termasuk karyawan teladan, maka hanya sebagian staf pemasaran yang pasti datang tepat waktu."
+  },
+  {
+    "kategori": "Analogi Kata",
+    "pertanyaan": "KUAS : PELUKIS = ... : ...",
+    "opsi": {
+      "A": "Pena : Penulis",
+      "B": "Panggung : Penyanyi",
+      "C": "Pasien : Dokter",
+      "D": "Buku : Perpustakaan"
+    },
+    "jawaban": "A",
+    "pembahasan": "Hubungan alat utama dan profesinya: Kuas adalah alat kerja utama pelukis, sebagaimana pena adalah alat kerja utama penulis."
+  }
+]

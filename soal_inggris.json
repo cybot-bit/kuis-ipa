@@ -1,0 +1,38 @@
+[
+  {
+    "kategori": "Grammar - Tenses",
+    "pertanyaan": "By the time the manager arrives tomorrow morning, the team ... the financial report.",
+    "opsi": {
+      "A": "will finish",
+      "B": "will have finished",
+      "C": "has finished",
+      "D": "finished"
+    },
+    "jawaban": "B",
+    "pembahasan": "Pola Future Perfect Tense (will have + V3) digunakan untuk menyatakan pekerjaan yang sudah selesai sebelum titik waktu tertentu di masa depan."
+  },
+  {
+    "kategori": "Vocabulary - Synonym",
+    "pertanyaan": "The company decided to 'postpone' the annual meeting due to the severe weather. The closest meaning to 'postpone' is...",
+    "opsi": {
+      "A": "Cancel",
+      "B": "Accelerate",
+      "C": "Delay",
+      "D": "Attend"
+    },
+    "jawaban": "C",
+    "pembahasan": "'Postpone' artinya menunda, yang bersinonim langsung dengan kata 'delay'."
+  },
+  {
+    "kategori": "Conditional Sentence",
+    "pertanyaan": "If I ... you, I would accept the job offer immediately.",
+    "opsi": {
+      "A": "am",
+      "B": "was",
+      "C": "were",
+      "D": "be"
+    },
+    "jawaban": "C",
+    "pembahasan": "Pada Conditional Sentence Type 2 (pengandaian tidak nyata saat ini), semua subjek menggunakan 'were', bukan 'was'."
+  }
+]

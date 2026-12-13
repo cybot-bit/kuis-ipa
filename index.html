@@ -3,59 +3,76 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Latihan Soal Mandiri</title>
+<title>Latihan Tes Kerja & Kampus</title>
 <script src='https://telegram.org/js/telegram-web-app.js'></script>
 <style>
-* { box-sizing: border-box; font-family: sans-serif; }
-body { margin: 0; padding: 16px; background: #0284c7; color: #1e293b; display: flex; flex-direction: column; align-items: center; }
-.card { background: #fff; width: 100%; max-width: 600px; border-radius: 16px; padding: 20px; margin-bottom: 14px; }
-.opt-btn { display: block; width: 100%; text-align: left; padding: 12px; margin: 8px 0; border: 2px solid #cbd5e1; border-radius: 10px; background: #f8fafc; font-size: 15px; font-weight: bold; cursor: pointer; }
-.correct { background: #dcfce7 !important; border-color: #22c55e !important; }
-.wrong { background: #fee2e2 !important; border-color: #ef4444 !important; }
-.btn-main { width: 100%; padding: 14px; background: #0284c7; color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
-.btn-main:disabled { background: #94a3b8; }
+* { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+body { margin: 0; padding: 16px; background: #0f172a; color: #1e293b; display: flex; flex-direction: column; align-items: center; }
+.card { background: #fff; width: 100%; max-width: 600px; border-radius: 16px; padding: 20px; margin-bottom: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.2); }
+.cat-btn { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 16px; margin: 10px 0; border: 2px solid #e2e8f0; border-radius: 12px; background: #f8fafc; font-size: 16px; font-weight: bold; cursor: pointer; text-align: left; }
+.cat-btn:hover { border-color: #2563eb; background: #eff6ff; }
+.opt-btn { display: block; width: 100%; text-align: left; padding: 13px; margin: 8px 0; border: 2px solid #cbd5e1; border-radius: 10px; background: #f8fafc; font-size: 15px; font-weight: 600; cursor: pointer; }
+.correct { background: #dcfce7 !important; border-color: #22c55e !important; color: #166534; }
+.wrong { background: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b; }
+.btn-main { width: 100%; padding: 14px; background: #2563eb; color: #fff; border: none; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+.btn-sec { width: 100%; padding: 12px; background: #e2e8f0; color: #0f172a; border: none; border-radius: 12px; font-size: 14px; font-weight: bold; cursor: pointer; margin-top: 8px; }
 </style>
 </head>
 <body>
-<div class="card"><strong>Latihan Soal Mandiri</strong><br><small id="sapaan">Halo, Pelajar!</small></div>
-<div class="card" id="screen-start">
-  <h3>Siap Belajar Hari Ini?</h3>
-  <p id="info-jumlah">Memuat bank soal...</p>
-  <button class="btn-main" id="btn-mulai" onclick="mulaiSesi(semuaSoal)" disabled>Mulai Latihan</button>
+<div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+  <div><strong style="font-size:17px;">🎯 Siap Lolos Tes</strong><br><small id="sapaan" style="color:#64748b;">Halo, Pejuang!</small></div>
+  <span style="background:#dbeafe; color:#1d4ed8; padding:5px 12px; border-radius:20px; font-size:12px; font-weight:bold;">Mode Belajar</span>
 </div>
+
+<div class="card" id="screen-menu">
+  <h3 style="margin-top:0;">Pilih Kategori Latihan</h3>
+  <p style="color:#64748b; font-size:14px;">Pilih materi yang ingin kamu latih hari ini. Dilengkapi pembahasan trik menjawab.</p>
+  <button class="cat-btn" onclick="pilihKategori('soal_psikotes.json', 'TIU & Psikotes Logika')"><span>🧠 TIU & Psikotes Logika</span><span>➡️</span></button>
+  <button class="cat-btn" onclick="pilihKategori('soal_twk.json', 'Wawasan Kebangsaan')"><span>🇮🇩 Wawasan Kebangsaan (TWK)</span><span>➡️</span></button>
+  <button class="cat-btn" onclick="pilihKategori('soal_inggris.json', 'Bahasa Inggris / TOEFL')"><span>🇬🇧 Bahasa Inggris & TOEFL</span><span>➡️</span></button>
+</div>
+
 <div class="card" id="screen-quiz" style="display:none;">
-  <small id="ptext" style="color:#0284c7; font-weight:bold;"></small> | <small id="q-kat"></small>
-  <h3 id="q-text"></h3>
+  <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:bold; color:#2563eb; margin-bottom:8px;">
+    <span id="judul-mapel">Mapel</span><span id="ptext">1 / 3</span>
+  </div>
+  <span id="q-kat" style="background:#fef3c7; color:#b45309; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:bold;">Topik</span>
+  <h3 id="q-text" style="line-height:1.45;"></h3>
   <div id="opts-box"></div>
-  <div id="box-bahas" style="display:none; background:#f0f9ff; padding:12px; border-radius:10px; margin-top:10px;">
+  <div id="box-bahas" style="display:none; background:#eff6ff; border-left:4px solid #2563eb; padding:12px; border-radius:8px; margin-top:12px; font-size:14px; line-height:1.45;">
     <strong id="status-jawab"></strong><p id="teks-bahas" style="margin:6px 0 0 0;"></p>
   </div>
-  <button class="btn-main" id="btn-next" style="display:none;" onclick="soalBerikutnya()">Lanjut</button>
+  <button class="btn-main" id="btn-next" style="display:none;" onclick="soalBerikutnya()">Lanjut Soal Berikutnya</button>
 </div>
 <div class="card" id="screen-end" style="display:none; text-align:center;">
-  <h3>Latihan Selesai!</h3>
-  <h1 id="res-skor" style="color:#0284c7;">0</h1>
-  <p id="res-benar"></p>
-  <button class="btn-main" id="btn-ulang-salah" style="background:#f59e0b; display:none;" onclick="mulaiSesi(soalSalah)">Ulangi Soal yang Salah</button>
-  <button class="btn-main" onclick="mulaiSesi(semuaSoal)">Ulangi Semua Soal</button>
+  <h3 style="margin-top:0;">Latihan Selesai!</h3>
+  <h1 id="res-skor" style="color:#2563eb; font-size:42px; margin:10px 0;">0</h1>
+  <p id="res-benar" style="color:#475569;"></p>
+  <button class="btn-main" style="background:#10b981;" onclick="bagikanSkor()">📤 Bagikan Hasil ke Grup</button>
+  <button class="btn-main" id="btn-ulang-salah" style="background:#f59e0b; display:none;" onclick="mulaiSesi(soalSalah)">🔁 Ulangi Soal yang Salah</button>
+  <button class="btn-sec" onclick="mulaiSesi(semuaSoal)">🔄 Ulangi Kategori Ini</button>
+  <button class="btn-sec" onclick="kembaliMenu()">🏠 Pilih Kategori Lain</button>
 </div>
 <script>
-if (window.Telegram && window.Telegram.WebApp) {
-  var tg = window.Telegram.WebApp;
+var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+if (tg) {
   tg.expand();
   if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
     document.getElementById("sapaan").innerText = "Halo, " + tg.initDataUnsafe.user.first_name + "!";
   }
 }
-
-var semuaSoal = [], soalAktif = [], soalSalah = [], idx = 0, benarCount = 0, dijawab = false;
-fetch("soal.json?v=" + Date.now()).then(r => r.json()).then(data => {
-  semuaSoal = data;
-  document.getElementById("info-jumlah").innerText = "Tersedia: " + semuaSoal.length + " soal latihan";
-  document.getElementById("btn-mulai").disabled = false;
-});
+var semuaSoal = [], soalAktif = [], soalSalah = [], idx = 0, benarCount = 0, dijawab = false, namaKategori = "";
 function show(id) {
-  ["screen-start", "screen-quiz", "screen-end"].forEach(s => document.getElementById(s).style.display = (s === id) ? "block" : "none");
+  ["screen-menu", "screen-quiz", "screen-end"].forEach(s => document.getElementById(s).style.display = (s === id) ? "block" : "none");
+}
+function kembaliMenu() { show("screen-menu"); }
+function pilihKategori(fileJson, judul) {
+  namaKategori = judul;
+  document.getElementById("judul-mapel").innerText = judul;
+  fetch(fileJson + "?v=" + Date.now()).then(r => r.json()).then(data => {
+    semuaSoal = data;
+    mulaiSesi(semuaSoal);
+  });
 }
 function mulaiSesi(list) {
   soalAktif = list.slice(); soalSalah = []; idx = 0; benarCount = 0;
@@ -63,7 +80,7 @@ function mulaiSesi(list) {
 }
 function tampilkanSoal() {
   dijawab = false; var s = soalAktif[idx];
-  document.getElementById("ptext").innerText = "Soal " + (idx + 1) + "/" + soalAktif.length;
+  document.getElementById("ptext").innerText = "Soal " + (idx + 1) + " / " + soalAktif.length;
   document.getElementById("q-kat").innerText = s.kategori;
   document.getElementById("q-text").innerText = s.pertanyaan;
   document.getElementById("box-bahas").style.display = "none";
@@ -80,10 +97,10 @@ function pilih(h) {
   document.querySelectorAll(".opt-btn").forEach(b => b.disabled = true);
   document.getElementById("opt-" + s.jawaban).classList.add("correct");
   if (h === s.jawaban) {
-    benarCount++; document.getElementById("status-jawab").innerText = "Benar!";
+    benarCount++; document.getElementById("status-jawab").innerText = "✅ Tepat Sekali!";
   } else {
     document.getElementById("opt-" + h).classList.add("wrong"); soalSalah.push(s);
-    document.getElementById("status-jawab").innerText = "Salah! Jawaban: " + s.jawaban;
+    document.getElementById("status-jawab").innerText = "❌ Kurang Tepat (Jawaban: " + s.jawaban + ")";
   }
   document.getElementById("teks-bahas").innerText = s.pembahasan;
   document.getElementById("box-bahas").style.display = "block";
@@ -93,7 +110,13 @@ function soalBerikutnya() { idx++; if (idx < soalAktif.length) tampilkanSoal(); 
 function tampilkanHasil() {
   show("screen-end");
   document.getElementById("res-skor").innerText = Math.round((benarCount / soalAktif.length) * 100);
-  document.getElementById("res-benar").innerText = "Benar: " + benarCount + " dari " + soalAktif.length;
+  document.getElementById("res-benar").innerText = "Benar: " + benarCount + " dari " + soalAktif.length + " soal";
   document.getElementById("btn-ulang-salah").style.display = soalSalah.length > 0 ? "block" : "none";
+}
+function bagikanSkor() {
+  var skor = Math.round((benarCount / soalAktif.length) * 100);
+  var teks = "🎯 Saya baru latihan " + namaKategori + " di Telegram dan dapat nilai " + skor + "!";
+  var url = "https://" + "t.me/share/url?url=" + encodeURIComponent(window.location.href) + "&text=" + encodeURIComponent(teks);
+  if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, "_blank");
 }
 </script></body></html>

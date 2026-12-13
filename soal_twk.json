@@ -1,0 +1,38 @@
+[
+  {
+    "kategori": "Konstitusi & UUD 1945",
+    "pertanyaan": "Perubahan (amandemen) UUD 1945 oleh MPR dilakukan sebanyak berapa kali pada era Reformasi?",
+    "opsi": {
+      "A": "2 kali",
+      "B": "3 kali",
+      "C": "4 kali",
+      "D": "5 kali"
+    },
+    "jawaban": "C",
+    "pembahasan": "UUD 1945 mengalami 4 kali amandemen dalam Sidang MPR pada tahun 1999, 2000, 2001, dan 2002."
+  },
+  {
+    "kategori": "Pilar Negara",
+    "pertanyaan": "Semboyan 'Bhinneka Tunggal Ika' diambil dari kitab Sutasoma yang ditulis oleh...",
+    "opsi": {
+      "A": "Mpu Prapanca",
+      "B": "Mpu Tantular",
+      "C": "Mpu Sedah",
+      "D": "Mpu Gandring"
+    },
+    "jawaban": "B",
+    "pembahasan": "Kitab Sutasoma dikarang oleh Mpu Tantular pada masa Kerajaan Majapahit pada abad ke-14."
+  },
+  {
+    "kategori": "Sejarah Nasional",
+    "pertanyaan": "Organisasi pergerakan nasional pertama di Indonesia yang didirikan pada tanggal 20 Mei 1908 adalah...",
+    "opsi": {
+      "A": "Sarekat Islam",
+      "B": "Indische Partij",
+      "C": "Budi Utomo",
+      "D": "Perhimpunan Indonesia"
+    },
+    "jawaban": "C",
+    "pembahasan": "Budi Utomo didirikan oleh Dr. Sutomo dan para mahasiswa STOVIA pada 20 Mei 1908, yang diperingati sebagai Hari Kebangkitan Nasional."
+  }
+]
